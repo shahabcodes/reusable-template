@@ -1,0 +1,11 @@
+<div class="lang-switcher">
+  @for (lang of languages; track lang) {
+    <button
+      class="btn btn-outline"
+      [class.active]="isActive(lang)"
+      (click)="setLanguage(lang)"
+    >
+      {{ lang.toUpperCase() }}
+    </button>
+  }
+</div>

@@ -1,0 +1,51 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="app-title">
+      {{ t.app.title| translate }}
+    </div>
+
+    <div class="app-header-controls">
+      <app-language-switcher></app-language-switcher>
+
+      <div class="theme-toggle">
+        <button
+          class="btn btn-outline"
+          [class.active]="currentTheme === 'default'"
+          (click)="setTheme('default')"
+        >
+          {{ t.settings.themeDefault | translate }}
+        </button>
+        <button
+          class="btn btn-outline"
+          [class.active]="currentTheme === 'dark'"
+          (click)="setTheme('dark')"
+        >
+          {{ t.settings.themeDark| translate }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <aside class="app-sidebar">
+      <ul class="app-sidebar-nav">
+        @for (link of navItems; track link.path) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="app-sidebar-link-active"
+              class="app-sidebar-link"
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            >
+              {{ link.labelKey | translate }}
+            </a>
+          </li>
+        }
+      </ul>
+    </aside>
+
+    <section class="page-container">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

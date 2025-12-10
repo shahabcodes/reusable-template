@@ -1,0 +1,8 @@
+.lang-switcher {
+  display: inline-flex;
+  gap: var(--space-xs);
+}
+
+.lang-switcher .btn.active {
+  border-color: var(--color-primary);
+}

@@ -1,0 +1,8 @@
+.theme-toggle {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.theme-toggle .btn.active {
+  border-color: var(--color-primary);
+}

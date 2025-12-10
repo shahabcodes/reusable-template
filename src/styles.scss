@@ -1,1 +1,134 @@
-/* You can add global styles to this file, and also import other style files */
+@use './theme/variables.base' as *;
+@use './theme/theme-default';
+@use './theme/theme-dark';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Shell */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+    transform var(--transition-fast);
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* Content */
+.page-container {
+  flex: 1;
+  padding: var(--space-lg);
+}
+
+/* Header & sidebar */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-title {
+  font-weight: 600;
+}
+
+.app-header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.app-sidebar {
+  width: 220px;
+  background-color: var(--color-surface);
+  border-inline-end: 1px solid var(--color-border);
+  padding: var(--space-md);
+}
+
+.app-sidebar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.app-sidebar-link {
+  text-decoration: none;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  display: block;
+}
+
+.app-sidebar-link-active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app-main {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    border-inline-end: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-container {
+    padding: var(--space-md);
+  }
+}
